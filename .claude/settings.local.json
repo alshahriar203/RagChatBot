@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat -n \"/home/mahir-al-shahriar/Downloads/langchain_runnable_analysis.md\")",
+      "Read(//home/mahir-al-shahriar/Downloads/**)",
+      "Read(//tmp/**)",
+      "Bash(npx -y @mermaid-js/mermaid-cli --version)",
+      "Bash(grep -n '```' \"/home/mahir-al-shahriar/Downloads/langchain_runnable_analysis.md\")",
+      "Bash(cat -A \"/home/mahir-al-shahriar/Downloads/langchain_runnable_analysis.md\")",
+      "Bash(wc -l \"/home/mahir-al-shahriar/Downloads/langchain_runnable_analysis.md\")"
+    ]
+  }
+}

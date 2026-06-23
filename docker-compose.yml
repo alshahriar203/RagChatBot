@@ -1,0 +1,21 @@
+# Optional: only needed on machines WITHOUT a native Postgres+pgvector.
+# This project's primary target uses the host's native Postgres 16 (see README).
+# Kept for portability so the design stays reproducible elsewhere.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_USER: ragbot
+      POSTGRES_PASSWORD: ragbot
+      POSTGRES_DB: ragbot
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ragbot"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_data:
